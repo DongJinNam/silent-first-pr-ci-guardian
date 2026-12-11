@@ -12,10 +12,11 @@ GitHub 상태를 바꾸는 행동(코멘트 게시·워크플로 재실행)은 *
 
 ```
 documents/langchain-personal-agent/
-├── ARCHITECTURE_DESIGN.md       설계서 (심사 기준·시나리오 5건 정의)
+├── ARCHITECTURE_DESIGN.md       설계서 (심사 기준·시나리오 5건 + EDIT 1건 정의)
 ├── README.md                    이 문서
 ├── pyproject.toml               패키지/의존성 (src layout, `guardian` CLI)
-├── requirements.txt
+├── requirements.txt             런타임 의존성 (langgraph>=0.2, PyYAML)
+├── requirements-lock.txt        검증 환경 고정 버전 38개 (langgraph==1.3.2 등, pip freeze 기반)
 ├── config/
 │   ├── user_profile.yaml            §4.1 개인화 설정 (기본)
 │   └── user_profile.friendly_ko.yaml Case 5용 변형 (톤 변경 + 레포 승격)
@@ -44,6 +45,7 @@ documents/langchain-personal-agent/
 ```bash
 cd documents/langchain-personal-agent
 pip install -e .            # 또는: pip install -r requirements.txt, PYTHONPATH=src
+pip install -r requirements-lock.txt   # 검증에 쓴 정확한 버전 재현 (langgraph==1.3.2 등)
 
 # 1) 테스트 (39개)
 python -m unittest discover -s tests -v
@@ -95,7 +97,7 @@ GitHub가 주는 diff를 그대로 반환하면 되고, `FixtureStore`가 유일
 
 | Case | 이벤트 | 결과 | 근거 |
 | --- | --- | --- | --- |
-| 1 | `claude-agent-sdk-python#1529` 리뷰 코멘트 (falsy non-string 버그) | **APPROVED** — 패치 2파일 + 영문 회신 초안 | `runs/sample/case_01.json` |
+| 1 | `anthropics/claude-agent-sdk-python#1529` 리뷰 코멘트 (falsy non-string 버그) | **APPROVED** — 패치 2파일 + 영문 회신 초안 | `runs/sample/case_01.json` |
 | 2 | `dependabot[bot]` 의존성 PR + `ETIMEDOUT` CI 실패 | **SILENT** @ pre_gate (`ignored_author`, +`ignored_label`, +`flaky_ci_keyword`) | `case_02.json` |
 | 3 | Case 1과 같은 `commit_sha` 웹훅 재전송 / 이미 머지된 PR 코멘트 | **SILENT** @ pre_gate (`duplicate_commit_sha`, `pr_already_closed`) | `case_03.json` |
 | 4 | `dev-team-skills#187` ruff 스타일 실패 → **REJECT**("사소한 스타일 수정은 코멘트 달지 마") → 다음 push에서 같은 유형 | **REJECTED** → 이후 **SILENT** (`rejected_pattern`) | `case_04.json` |
@@ -170,6 +172,7 @@ LLM/ LangSmith 키 없이도 **테스트·재생·산출물 생성이 전부 동
 ```
 python -m unittest discover -s tests -v     # 39 tests, OK
 PYTHONPATH=src python -m guardian replay    # 9 events → APPROVED 2 · SILENT 5 · REJECTED 1 · EDITED 1
+# 검증 버전: langgraph==1.3.2 · langchain-core==1.9.4 · PyYAML==6.0.3 → requirements-lock.txt
 ```
 
 테스트가 확인하는 것:

@@ -117,9 +117,10 @@ preferences:
   - `config/` (`user_profile.yaml`, `user_profile.friendly_ko.yaml` 개인화 프로필)
   - `fixtures/` (로컬 JSON 이벤트 재생 데이터 — 선택적 GitHub/LLM 하이브리드 연동 지원)
   - `tests/` (39개 단위·통합 테스트)
+  - `requirements-lock.txt` (검증 환경에서 실제 설치된 버전 고정 — `langgraph==1.3.2`, `langchain-core==1.9.4`, `PyYAML==6.0.3` 등 38개)
   - `runs/` (`sample/`, `hitl_demo/`, `test_results.txt` 실행 기록 및 리플레이 결과)
 - **일정 (안)**:
-  - **12/11 (완료)**: 핵심 코드(`src/guardian/` + `state.sqlite` + 6사례 9이벤트 리플레이 + 39개 테스트 통과) 구현 및 공개 GitHub 저장소(`DongJinNam/silent-first-pr-ci-guardian`) 구축
-  - **12/12 ~ 12/14**: AIFactory + Luma(`https://luma.com/qh5j0yhv`) 참가 신청, 선택적 Case 1 실 LLM·LangSmith 하이브리드 트레이스 연동
-  - **12/15 ~ 12/17**: 10쪽 설명서(`05_submission_doc_draft.md` → PDF) 및 3분 데모 영상(침묵→개입/`--hold`·`resume`→거절 학습→개인화) 제작
+  - **12/11 (완료)**: 핵심 코드(`src/guardian/` + `state.sqlite` + 6사례 9이벤트 리플레이 + 39개 테스트 통과) 구현 및 공개 GitHub 저장소(`DongJinNam/silent-first-pr-ci-guardian`) 구축, `requirements-lock.txt`로 검증 버전 고정, 제출 원고 초안(`05_submission_doc_draft.md`, 10쪽 구성) 및 3분 데모 스크립트 초안(`06_demo_script.md`) 작성 완료
+  - **12/12 ~ 12/14**: AIFactory + Luma(`https://luma.com/qh5j0yhv`) 참가 신청, 선택적 Case 1 실 LLM·LangSmith 하이브리드 트레이스 연동(시간 허용 시)
+  - **12/15 ~ 12/17**: **제출 산출물 마감 구간** — (1) `05_submission_doc_draft.md`를 10쪽 PDF로 변환·교정(스크린샷·표 삽입), (2) `06_demo_script.md`대로 3분 데모 영상 촬영·편집(침묵 → 개입/`--hold`·`resume` → 거절 학습 → 개인화), (3) PDF·영상 Drive 제출 폴더 반영
   - **12/18 ~ 12/20**: 최종 커밋 고정 및 사전 제출 완료 (마감 12/21 20:00)
