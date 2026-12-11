@@ -21,7 +21,7 @@
 | **판단 정확성** | 25 | **2단계 판단 관문(Pre-Gate + Deep Agent)**: 이미 처리한 커밋 SHA·단순 Dependabot/Linter 봇 노이즈·닫힌 PR은 개입하지 않고 `SILENT` 기록만 남김 |
 | **작업 완수** | 20 | `Deep Agents`가 이벤트 수신 → `read_pr_diff` / `read_ci_log` / `read_state_history` 도구 호출 → 수정 초안 생성 → 로컬/GitHub 재현 가능 |
 | **개인화** | 15 | `user_profile.yaml`(관심 레포 가중치, 무시할 봇/라벨, 답변 톤, 침묵 임계치)을 바꾸면 동일 이벤트에서도 개입/침묵/초안 톤이 즉시 달라짐 |
-| **통제 · 추적** | 10 | 모든 실행에 `LangSmith Trace` 연결 + 외부 액션(코멘트 등록) 전 `interrupt()` 승인 대기 + 거절(`REJECT`) 시 상태에 반영해 재제안 방지 |
+| **통제 · 추적** | 10 | `LangSmith Trace` 연결(선택, 미설정 시 로컬 span 기록) + 외부 액션(코멘트 등록) 전 `interrupt()` 승인 대기 + 거절(`REJECT`) 시 상태에 반영해 재제안 방지 |
 
 ---
 

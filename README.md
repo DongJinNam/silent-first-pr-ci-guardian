@@ -171,7 +171,7 @@ LLM/ LangSmith 키 없이도 **테스트·재생·산출물 생성이 전부 동
 
 ```
 python -m unittest discover -s tests -v     # 39 tests, OK
-PYTHONPATH=src python -m guardian replay    # 9 events → APPROVED 2 · SILENT 5 · REJECTED 1 · EDITED 1
+PYTHONPATH=src python -m guardian replay --out runs/repro    # 9 events → APPROVED 2 · SILENT 5 · REJECTED 1 · EDITED 1
 # 검증 버전: langgraph==1.3.2 · langchain-core==1.9.4 · PyYAML==6.0.3 → requirements-lock.txt
 ```
 
