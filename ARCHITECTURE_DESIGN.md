@@ -110,12 +110,13 @@ preferences:
 ## 6. 구현 스택 & 추후 개발 일정 (12/21 마감 기준)
 - **언어/프레임워크**: Python 3.11+, `langchain`, `deepagents`, `langgraph`, `langsmith`
 - **저장소 구조**:
-  - `src/agent/` (Deep Agents 정의, 도구, HITL 인터럽트)
-  - `src/events/` (로컬 JSON 이벤트 재생기 + 선택적 GitHub CLI 연동)
-  - `scenarios/` (위 5개 시나리오 테스트 데이터 및 자동 실행 스크립트)
-  - `traces/` (LangSmith trace export 및 마크다운 실행 리포트)
+  - `src/guardian/` (`agent.py`, `pre_gate.py`, `state_db.py`, `models.py`, `tools.py`, `config.py`, `actions.py`, `runner.py` 등 10개 파일: LangGraph 파이프라인, Pre-Gate 7규칙, HITL `interrupt()`/`Command(resume=...)`, SQLite 영속성)
+  - `config/` (`user_profile.yaml`, `user_profile.friendly_ko.yaml` 개인화 프로필)
+  - `fixtures/` (로컬 JSON 이벤트 재생 데이터 — 선택적 GitHub/LLM 하이브리드 연동 지원)
+  - `tests/` (39개 단위·통합 테스트)
+  - `runs/` (`sample/`, `hitl_demo/`, `test_results.txt` 실행 기록 및 리플레이 결과)
 - **일정 (안)**:
-  - **12/11 ~ 12/12**: AIFactory + Luma(`https://luma.com/qh5j0yhv`) 양쪽 참가 신청 (팀 병합 ~12/14)
-  - **12/13 ~ 12/15**: 핵심 코드(`Deep Agents` + 도구 4종 + `state.sqlite` + 5개 시나리오 재생기) 구현 및 LangSmith 추적 연동
-  - **12/16 ~ 12/17**: 10쪽 설명서 및 3분 데모 영상(정상→침묵→거절→개인화) 제작
-  - **12/18 ~ 12/20**: 상하이 여행 전 최종 커밋 고정 및 사전 제출 완료 (마감 12/21 20:00)
+  - **12/11 (완료)**: 핵심 코드(`src/guardian/` + `state.sqlite` + 6사례 9이벤트 리플레이 + 39개 테스트 통과) 구현 및 공개 GitHub 저장소(`DongJinNam/silent-first-pr-ci-guardian`) 구축
+  - **12/12 ~ 12/14**: AIFactory + Luma(`https://luma.com/qh5j0yhv`) 참가 신청, 선택적 Case 1 실 LLM·LangSmith 하이브리드 트레이스 연동
+  - **12/15 ~ 12/17**: 10쪽 설명서(`05_submission_doc_draft.md` → PDF) 및 3분 데모 영상(침묵→개입/`--hold`·`resume`→거절 학습→개인화) 제작
+  - **12/18 ~ 12/20**: 최종 커밋 고정 및 사전 제출 완료 (마감 12/21 20:00)
