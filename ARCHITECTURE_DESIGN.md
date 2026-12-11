@@ -86,11 +86,11 @@ preferences:
 
 ---
 
-## 5. 필수 제출물: 핵심 실행 기록 5건 시나리오 설계
-공고상 **"행동한 사례, 침묵·보류·승인 거절 사례 등 5건 이상"** 요건을 완벽히 충족하는 로컬 재생(Replay) 시나리오 세트:
+## 5. 필수 제출물: 핵심 실행 기록 6건 시나리오 설계
+공고상 **"행동한 사례, 침묵·보류·승인 거절 사례 등 5건 이상"** 요건을 충족하는 로컬 재생(Replay) 시나리오 세트:
 
 1. **Case 1 (정상 개입 + 승인 실행)**:
-   - 이벤트: `claude-agent-sdk-python#1529`에 리뷰어 코멘트("isinstance 체크 순서로 falsy non-string 통과 버그") 도착.
+   - 이벤트: `anthropics/claude-agent-sdk-python#1529`에 리뷰어 코멘트("isinstance 체크 순서로 falsy non-string 통과 버그") 도착.
    - 에이전트 동작: `read_pr_diff`로 해당 함수 원문 확인 → 수정 코드 패치 + 리뷰어 회신 영문 초안 생성 → 승인 요청 → 사용자 `APPROVE` → 기록 완료.
 2. **Case 2 (침묵 - 노이즈 필터링)**:
    - 이벤트: `dependabot[bot]`의 마이너 버전 업 PR 생성 + `ETIMEDOUT` 일시적 네트워크 CI 실패.
@@ -104,6 +104,9 @@ preferences:
 5. **Case 5 (개인화 설정 변경 반응)**:
    - 변화: `user_profile.yaml`의 `draft_tone`을 `concise_technical_en` → `friendly_korean`으로 변경하고, 무시했던 레포를 `priority_repos`에 추가.
    - 결과: 동일 유형 리뷰 이벤트에서 침묵 대신 한국어 친절한 톤의 회신 초안을 생성함을 재현.
+6. **Case 6 (수정 승인 `EDIT` 경로)**:
+   - 이벤트: 에이전트가 생성한 회신 초안을 사용자가 직접 다듬어 `Command(resume={"decision": "EDIT", ...})`로 재개.
+   - 결과: 사용자 수정본을 최종 결과물로 채택·기록하고 이후 승인 이력에 반영.
 
 ---
 
