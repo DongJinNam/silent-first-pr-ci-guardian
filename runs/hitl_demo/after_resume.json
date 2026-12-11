@@ -1,0 +1,62 @@
+{
+  "deliverable_id": "dlv_evt_gh_9f31c0",
+  "decision": "APPROVED",
+  "action": {
+    "action_type": "post_pr_comment",
+    "target": "anthropics/claude-agent-sdk-python#1529",
+    "status": "simulated",
+    "mode": "dry_run",
+    "body": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.\n\n```diff\n--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n```",
+    "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+    "executed_at": "2026-12-11T03:05:04+00:00"
+  },
+  "state_snapshot": {
+    "path": "runs/hitl_demo/state/case_01/guardian_state.sqlite",
+    "processed_events": [
+      {
+        "event_id": "evt_gh_9f31c0",
+        "pr_key": "anthropics/claude-agent-sdk-python#1529",
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "decision": "DRAFT_READY",
+        "stage": "deliverable",
+        "reason_code": "deliverable_ready",
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "timestamp": "2026-12-11T03:05:03+00:00"
+      },
+      {
+        "event_id": "evt_gh_9f31c0",
+        "pr_key": "anthropics/claude-agent-sdk-python#1529",
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "decision": "APPROVED",
+        "stage": "execute",
+        "reason_code": "approved_by_user",
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "timestamp": "2026-12-11T03:05:04+00:00"
+      }
+    ],
+    "rejected_patterns": [],
+    "pending_approvals": [
+      {
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "event_id": "evt_gh_9f31c0",
+        "pr_key": "anthropics/claude-agent-sdk-python#1529",
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "status": "approved",
+        "created_at": "2026-12-11T03:05:03+00:00"
+      }
+    ],
+    "posted_actions": [
+      {
+        "id": 1,
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "action_type": "post_pr_comment",
+        "target": "anthropics/claude-agent-sdk-python#1529",
+        "mode": "dry_run",
+        "status": "simulated",
+        "body": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.\n\n```diff\n--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n```",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:04+00:00"
+      }
+    ]
+  }
+}

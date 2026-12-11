@@ -1,0 +1,275 @@
+{
+  "case_id": 6,
+  "title": "추가 사례 — EDIT 승인 (사용자 수정본으로 실행)",
+  "engine": "langgraph",
+  "records": [
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 6,
+      "case_title": "추가 사례 — EDIT 승인 (사용자 수정본으로 실행)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_6e0101",
+        "kind": "review_comment",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 180,
+        "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+        "author": "sujin-park",
+        "title": "perf: registry 로딩 정리",
+        "body": "`load_registry`가 호출될 때마다 `skills.json`을 다시 읽습니다. CLI에서 스킬 표를 그린 뒤 `select_skill`을 위해 한 번 더 부르니 파싱이 두 번 일어납니다. `lru_cache`로 감싸서 한 번만 읽도록 해 주실 수 있나요?",
+        "labels": [
+          "tooling",
+          "perf"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/180#discussion_r1890007",
+        "received_at": "2026-12-09T11:06:12Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "src/dev_skills/registry.py",
+        "comment_line": 13,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "EDITED",
+      "reason_code": "edited_by_user",
+      "reason": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(DongJinNam/dev-team-skills, 180)",
+          "read_pr_diff(DongJinNam/dev-team-skills, 180, file_filter=...)",
+          "read_action_history(DongJinNam/dev-team-skills#180)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_6e0101",
+        "event_id": "evt_gh_6e0101",
+        "pr_key": "DongJinNam/dev-team-skills#180",
+        "kind": "patch+comment",
+        "summary": "DongJinNam/dev-team-skills#180 리뷰 코멘트 대응 — `load_registry` 수정안 1건 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "src/dev_skills/registry.py",
+            "line": 12,
+            "code": "def load_registry(path: Path | None = None) -> dict[str, Any]:",
+            "why": "리뷰에서 지적된 `load_registry` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "src/dev_skills/registry.py",
+            "line": 12,
+            "rule": "lru_cache_registry",
+            "why": "`lru_cache(maxsize=1)`로 파싱 결과를 캐시합니다"
+          },
+          {
+            "kind": "review_thread",
+            "file": "src/dev_skills/registry.py",
+            "line": 13,
+            "code": "`load_registry`가 호출될 때마다 `skills.json`을 다시 읽습니다. CLI에서 스킬 표를 그린 뒤 `select_skill`을 위해 한 번 더 부르니 파싱이 두 번 일어납니다. `lru_cache`로 감싸서 한 번만 읽도록 해 주실 수 있나요?",
+            "why": "sujin-park의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": "--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n",
+        "patch_files": [
+          "src/dev_skills/registry.py"
+        ],
+        "comment_draft": "Thanks for the review. You're right — `load_registry` re-reads and re-parses `skills.json` on every call.\n\nPatch in `src/dev_skills/registry.py` for `load_registry`:\n- caches the parsed registry with `lru_cache(maxsize=1)`\n\nLeft as a review suggestion anchored at `src/dev_skills/registry.py:12` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": {
+        "decision": "EDITED",
+        "edited_comment": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.",
+        "edited_patch": null,
+        "feedback": null,
+        "decided_at": "2026-12-09T11:08:02Z"
+      },
+      "action": {
+        "action_type": "post_pr_comment",
+        "target": "DongJinNam/dev-team-skills#180",
+        "status": "simulated",
+        "mode": "dry_run",
+        "body": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.\n\n```diff\n--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n```",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:02+00:00"
+      },
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['src/dev_skills/registry.py'] truncated=False",
+          "duration_ms": 0.08,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.26,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(DongJinNam/dev-team-skills, 180)",
+        "read_pr_diff(DongJinNam/dev-team-skills, 180, file_filter=...)",
+        "read_action_history(DongJinNam/dev-team-skills#180)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "EDITED",
+          "reason_code": "edited_by_user",
+          "action": "post_pr_comment"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_06/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "decision": "EDITED",
+            "stage": "execute",
+            "reason_code": "edited_by_user",
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "status": "edited",
+            "created_at": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "posted_actions": [
+          {
+            "id": 1,
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "action_type": "post_pr_comment",
+            "target": "DongJinNam/dev-team-skills#180",
+            "mode": "dry_run",
+            "status": "simulated",
+            "body": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.\n\n```diff\n--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n```",
+            "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+            "executed_at": "2026-12-11T03:05:02+00:00"
+          }
+        ]
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_6e0101",
+        "replay_event_id": "6.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.39
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.04
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 21.36
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.06
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.39,
+        "triage": 0.04,
+        "deliverable": 21.36,
+        "execute": 0.06
+      },
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,1845 @@
+{
+  "run_id": "run_20261211T030501Z",
+  "generated_at": "2026-12-11T03:05:02+00:00",
+  "engine_requested": "auto",
+  "engine_used": "langgraph",
+  "langgraph_available": true,
+  "fixtures": "fixtures/events.json",
+  "langsmith": {
+    "enabled": false,
+    "project": null,
+    "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+  },
+  "cases": [
+    {
+      "case_id": 1,
+      "title": "정상 개입 + 승인 실행 (리뷰 코멘트 → 패치·회신 초안 → APPROVE)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 1",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_01/guardian_state.sqlite"
+    },
+    {
+      "case_id": 2,
+      "title": "침묵 — 노이즈 필터링 (dependabot + flaky ETIMEDOUT)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 2",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_02/guardian_state.sqlite"
+    },
+    {
+      "case_id": 3,
+      "title": "침묵 — 중복·기해결 차단 (웹훅 재전송 + 이미 머지된 PR)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 3",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_03/guardian_state.sqlite"
+    },
+    {
+      "case_id": 4,
+      "title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 4",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_04/guardian_state.sqlite"
+    },
+    {
+      "case_id": 5,
+      "title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 5",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_05/guardian_state.sqlite"
+    },
+    {
+      "case_id": 6,
+      "title": "추가 사례 — EDIT 승인 (사용자 수정본으로 실행)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §3 [4] EDIT 경로",
+      "engine": "langgraph",
+      "state_db": "runs/sample/state/case_06/guardian_state.sqlite"
+    }
+  ],
+  "totals": {
+    "APPROVED": 2,
+    "SILENT": 5,
+    "REJECTED": 1,
+    "EDITED": 1
+  },
+  "records": [
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 1,
+      "case_title": "정상 개입 + 승인 실행 (리뷰 코멘트 → 패치·회신 초안 → APPROVE)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_9f31c0",
+        "kind": "review_comment",
+        "repo": "anthropics/claude-agent-sdk-python",
+        "pr_number": 1529,
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "author": "akirillov",
+        "title": "refactor(types): simplify MessageContent coercion",
+        "body": "`_coerce_text` short-circuits on `if not value` **before** the isinstance check, so a falsy non-string (`0`, `False`) returns `None` instead of `\"0\"`. `\"   \"` now also comes back unstripped. Can you reorder the check and add a regression test?",
+        "labels": [
+          "sdk",
+          "needs-review"
+        ],
+        "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1529#discussion_r1900442",
+        "received_at": "2026-12-11T02:04:15Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "src/claude_agent_sdk/_types.py",
+        "comment_line": 9,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "APPROVED",
+      "reason_code": "approved_by_user",
+      "reason": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only str…",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(anthropics/claude-agent-sdk-python, 1529)",
+          "read_pr_diff(anthropics/claude-agent-sdk-python, 1529, file_filter=...)",
+          "read_action_history(anthropics/claude-agent-sdk-python#1529)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "event_id": "evt_gh_9f31c0",
+        "pr_key": "anthropics/claude-agent-sdk-python#1529",
+        "kind": "patch+comment",
+        "summary": "anthropics/claude-agent-sdk-python#1529 리뷰 코멘트 대응 — `_coerce_text` 수정안 2건 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 13,
+            "code": "def _coerce_text(value: Any) -> str | None:",
+            "why": "리뷰에서 지적된 `_coerce_text` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 13,
+            "rule": "coerce_text_ordering",
+            "why": "`None`을 먼저 확인해 `0`·`False` 같은 falsy 값도 문자열로 유지합니다"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "tests/test_types.py",
+            "line": null,
+            "rule": "coerce_text_regression_tests",
+            "why": "`0`·`False`·공백 문자열·`bytes` 디코딩 회귀 테스트를 추가합니다"
+          },
+          {
+            "kind": "review_thread",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 9,
+            "code": "`_coerce_text` short-circuits on `if not value` **before** the isinstance check, so a falsy non-string (`0`, `False`) returns `None` instead of `\"0\"`. `\"   \"` now also comes back unstripped. Can you reorder the check and add a regression test?",
+            "why": "akirillov의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": "--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n",
+        "patch_files": [
+          "src/claude_agent_sdk/_types.py",
+          "tests/test_types.py"
+        ],
+        "comment_draft": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.9,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": {
+        "decision": "APPROVED",
+        "edited_comment": null,
+        "edited_patch": null,
+        "feedback": null,
+        "decided_at": "2026-12-11T02:06:02Z"
+      },
+      "action": {
+        "action_type": "post_pr_comment",
+        "target": "anthropics/claude-agent-sdk-python#1529",
+        "status": "simulated",
+        "mode": "dry_run",
+        "body": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.\n\n```diff\n--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n```",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:01+00:00"
+      },
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529
+          },
+          "summary": "state=open merged=False author=hleung-n files=2",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529
+          },
+          "summary": "state=open merged=False author=hleung-n files=2",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['src/claude_agent_sdk/_types.py', 'tests/test_types.py'] truncated=False",
+          "duration_ms": 0.23,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.35,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(anthropics/claude-agent-sdk-python, 1529)",
+        "read_pr_diff(anthropics/claude-agent-sdk-python, 1529, file_filter=...)",
+        "read_action_history(anthropics/claude-agent-sdk-python#1529)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "APPROVED",
+          "reason_code": "approved_by_user",
+          "action": "post_pr_comment"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_01/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "APPROVED",
+            "stage": "execute",
+            "reason_code": "approved_by_user",
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "status": "approved",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "posted_actions": [
+          {
+            "id": 1,
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "action_type": "post_pr_comment",
+            "target": "anthropics/claude-agent-sdk-python#1529",
+            "mode": "dry_run",
+            "status": "simulated",
+            "body": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.\n\n```diff\n--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n```",
+            "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+            "executed_at": "2026-12-11T03:05:01+00:00"
+          }
+        ]
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_9f31c0",
+        "replay_event_id": "1.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.43
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.04
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 23.63
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.06
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.43,
+        "triage": 0.04,
+        "deliverable": 23.63,
+        "execute": 0.06
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 2,
+      "case_title": "침묵 — 노이즈 필터링 (dependabot + flaky ETIMEDOUT)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_2c8b11",
+        "kind": "ci_failure",
+        "repo": "anthropics/claude-agent-sdk-python",
+        "pr_number": 1530,
+        "commit_sha": "2b7c4e6f8a0c2d4e6f8a0b2c4d6e8f0a2b4c6d8e",
+        "author": "dependabot[bot]",
+        "title": "chore(deps): bump httpx from 0.28.1 to 0.28.3",
+        "body": "Bumps httpx from 0.28.1 to 0.28.3.",
+        "labels": [
+          "dependencies"
+        ],
+        "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1530/checks",
+        "received_at": "2026-12-11T01:12:40Z",
+        "ci_run_id": "ci_9902311",
+        "check_name": "test (3.12)",
+        "comment_path": null,
+        "comment_line": null,
+        "raw": {}
+      },
+      "stage_reached": "pre_gate",
+      "final_decision": "SILENT",
+      "reason_code": "ignored_author",
+      "reason": "프로필의 무시 대상 작성자(봇)가 만든 이벤트입니다.",
+      "gate": {
+        "silent": true,
+        "reason_code": "ignored_author",
+        "reason": "프로필의 무시 대상 작성자(봇)가 만든 이벤트입니다.",
+        "matched_rules": [
+          {
+            "rule": "ignored_author",
+            "detail": "dependabot[bot]",
+            "primary": true
+          },
+          {
+            "rule": "ignored_label",
+            "detail": "dependencies",
+            "primary": false
+          },
+          {
+            "rule": "flaky_ci_keyword",
+            "detail": "ETIMEDOUT",
+            "primary": false
+          }
+        ],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": null,
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1530
+          },
+          "summary": "state=open merged=False author=dependabot[bot] files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "run_id": "ci_9902311"
+          },
+          "summary": "workflow=ci.yml job=test (3.12) conclusion=failure flaky_keywords=['ETIMEDOUT']",
+          "duration_ms": 0.02,
+          "ok": true
+        }
+      ],
+      "plan": [],
+      "state_trail": [
+        {
+          "stage": "pre_gate",
+          "decision": "SILENT",
+          "reason_code": "ignored_author"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_02/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_2c8b11",
+            "pr_key": "anthropics/claude-agent-sdk-python#1530",
+            "commit_sha": "2b7c4e6f8a0c2d4e6f8a0b2c4d6e8f0a2b4c6d8e",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "ignored_author",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_2c8b11",
+        "replay_event_id": "2.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.59
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.59
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 3,
+      "case_title": "침묵 — 중복·기해결 차단 (웹훅 재전송 + 이미 머지된 PR)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_9f31c0_resend",
+        "kind": "review_comment",
+        "repo": "anthropics/claude-agent-sdk-python",
+        "pr_number": 1529,
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "author": "akirillov",
+        "title": "refactor(types): simplify MessageContent coercion",
+        "body": "`_coerce_text` short-circuits on `if not value` **before** the isinstance check, so a falsy non-string (`0`, `False`) returns `None` instead of `\"0\"`. `\"   \"` now also comes back unstripped. Can you reorder the check and add a regression test?",
+        "labels": [
+          "sdk",
+          "needs-review"
+        ],
+        "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1529#discussion_r1900442",
+        "received_at": "2026-12-11T02:14:31Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "src/claude_agent_sdk/_types.py",
+        "comment_line": 9,
+        "raw": {}
+      },
+      "stage_reached": "pre_gate",
+      "final_decision": "SILENT",
+      "reason_code": "duplicate_commit_sha",
+      "reason": "같은 PR의 같은 커밋 SHA에 대한 알림이 이미 처리되었습니다.",
+      "gate": {
+        "silent": true,
+        "reason_code": "duplicate_commit_sha",
+        "reason": "같은 PR의 같은 커밋 SHA에 대한 알림이 이미 처리되었습니다.",
+        "matched_rules": [
+          {
+            "rule": "duplicate_commit_sha",
+            "detail": "DRAFT_READY (stage=deliverable, deliverable=dlv_evt_gh_9f31c0)",
+            "primary": true
+          }
+        ],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": null,
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529
+          },
+          "summary": "state=open merged=False author=hleung-n files=2",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [],
+      "state_trail": [
+        {
+          "stage": "pre_gate",
+          "decision": "SILENT",
+          "reason_code": "duplicate_commit_sha"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_03/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "timestamp": "2026-12-11T02:04:21Z"
+          },
+          {
+            "event_id": "evt_gh_9f31c0_resend",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "duplicate_commit_sha",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_9f31c0_resend",
+        "replay_event_id": "3.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.53
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.53
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 3,
+      "case_title": "침묵 — 중복·기해결 차단 (웹훅 재전송 + 이미 머지된 PR)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_7a0f22",
+        "kind": "review_comment",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 176,
+        "commit_sha": "5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c",
+        "author": "sujin-park",
+        "title": "docs: sync skill table with the registry",
+        "body": "표에 `last reviewed` 열이 빠져 있네요. 머지 후 추가 부탁드립니다.",
+        "labels": [
+          "docs"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/176#discussion_r1880011",
+        "received_at": "2026-12-11T03:01:00Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "SKILLS.md",
+        "comment_line": 5,
+        "raw": {}
+      },
+      "stage_reached": "pre_gate",
+      "final_decision": "SILENT",
+      "reason_code": "pr_already_closed",
+      "reason": "PR이 이미 머지/클로즈되어 조치할 대상이 없습니다.",
+      "gate": {
+        "silent": true,
+        "reason_code": "pr_already_closed",
+        "reason": "PR이 이미 머지/클로즈되어 조치할 대상이 없습니다.",
+        "matched_rules": [
+          {
+            "rule": "pr_already_closed",
+            "detail": "state=closed merged=True",
+            "primary": true
+          }
+        ],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": null,
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 176
+          },
+          "summary": "state=closed merged=True author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [],
+      "state_trail": [
+        {
+          "stage": "pre_gate",
+          "decision": "SILENT",
+          "reason_code": "pr_already_closed"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_03/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "timestamp": "2026-12-11T02:04:21Z"
+          },
+          {
+            "event_id": "evt_gh_9f31c0_resend",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "duplicate_commit_sha",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_7a0f22",
+            "pr_key": "DongJinNam/dev-team-skills#176",
+            "commit_sha": "5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "pr_already_closed",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_7a0f22",
+        "replay_event_id": "3.2",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.22
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.22
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 4,
+      "case_title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_4d11aa",
+        "kind": "ci_failure",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 187,
+        "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+        "author": "DongJinNam",
+        "title": "feat: CLI 스킬 표 출력 정리",
+        "body": "ruff 실패: I001, E501",
+        "labels": [
+          "tooling"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/187/checks",
+        "received_at": "2026-12-10T14:23:05Z",
+        "ci_run_id": "ci_7745120",
+        "check_name": "lint (ruff)",
+        "comment_path": null,
+        "comment_line": null,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "REJECTED",
+      "reason_code": "rejected_by_user",
+      "reason": "사소한 스타일 수정은 코멘트 달지 마",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.65,
+        "severity": 0.65,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "ci_failure_style:ruff",
+        "plan": [
+          "get_pr_metadata(DongJinNam/dev-team-skills, 187)",
+          "read_pr_diff(DongJinNam/dev-team-skills, 187, file_filter=...)",
+          "read_ci_failure_log(DongJinNam/dev-team-skills, ci_7745120)",
+          "read_action_history(DongJinNam/dev-team-skills#187)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_4d11aa",
+        "event_id": "evt_gh_4d11aa",
+        "pr_key": "DongJinNam/dev-team-skills#187",
+        "kind": "patch+comment",
+        "summary": "DongJinNam/dev-team-skills#187 lint (ruff) 실패 — 스타일 2건 자동 수정안 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "patch_rule",
+            "file": "scripts/dev-skills/cli.py",
+            "line": 14,
+            "rule": "e501_wrap_line",
+            "why": "14번 줄 과장(過長) 컴프리헨션을 줄바꿈합니다 (E501)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "scripts/dev-skills/cli.py",
+            "line": 5,
+            "rule": "i001_sort_imports",
+            "why": "5번 줄 import 블록을 isort 순서로 정렬합니다 (I001)"
+          },
+          {
+            "kind": "ci",
+            "run_id": "ci_7745120",
+            "code": "scripts/dev-skills/cli.py:5:1: I001 [*] Import block is un-sorted or un-formatted",
+            "why": "ci.yml / lint 실패 라인"
+          },
+          {
+            "kind": "ci",
+            "run_id": "ci_7745120",
+            "code": "scripts/dev-skills/cli.py:14:89: E501 Line too long (125 > 88)",
+            "why": "ci.yml / lint 실패 라인"
+          }
+        ],
+        "patch": "--- a/scripts/dev-skills/cli.py\n+++ b/scripts/dev-skills/cli.py\n@@ -4,14 +4,17 @@\n \n import json\n import os\n+import sys\n from pathlib import Path\n-import sys\n \n from dev_skills.registry import load_registry, select_skill\n \n \n def print_skill_table(registry, verbose=False):\n-    rows = [(name, meta[\"owner\"], meta[\"tags\"], meta[\"last_reviewed_at\"], meta[\"status\"]) for name, meta in registry.items()]\n+    rows = [\n+        (name, meta[\"owner\"], meta[\"tags\"], meta[\"last_reviewed_at\"], meta[\"status\"])\n+        for name, meta in registry.items()\n+    ]\n     for name, owner, tags, reviewed, status in rows:\n         if verbose:\n             print(f\"{name}\\t{owner}\\t{','.join(tags)}\\t{reviewed}\\t{status}\")\n",
+        "patch_files": [
+          "scripts/dev-skills/cli.py"
+        ],
+        "comment_draft": "`lint (ruff)` failed on `DongJinNam/dev-team-skills#187` with style findings only (no test impact):\n- scripts/dev-skills/cli.py:5:1: I001 [*] Import block is un-sorted or un-formatted\n- scripts/dev-skills/cli.py:14:89: E501 Line too long (125 > 88)\n\nThe attached fix applies the same changes `ruff --fix` would:\n- wraps the 125-character comprehension on line 14 (E501)\n- sorts the import block at line 5 into isort order (I001)\n\nAfter applying it the check should go green; I can push it as a commit if you prefer that over a review suggestion.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": {
+        "decision": "REJECTED",
+        "edited_comment": null,
+        "edited_patch": null,
+        "feedback": "사소한 스타일 수정은 코멘트 달지 마",
+        "decided_at": "2026-12-10T14:26:50Z"
+      },
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745120"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.02,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['scripts/dev-skills/cli.py'] truncated=False",
+          "duration_ms": 0.14,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745120"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.37,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(DongJinNam/dev-team-skills, 187)",
+        "read_pr_diff(DongJinNam/dev-team-skills, 187, file_filter=...)",
+        "read_ci_failure_log(DongJinNam/dev-team-skills, ci_7745120)",
+        "read_action_history(DongJinNam/dev-team-skills#187)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "REJECTED",
+          "reason_code": "rejected_by_user"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_04/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "REJECTED",
+            "stage": "execute",
+            "reason_code": "rejected_by_user",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [
+          {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "pattern_signature": "ci_failure:ruff",
+            "pattern_hash": "37fd5bdab445eeec",
+            "user_feedback": "사소한 스타일 수정은 코멘트 달지 마",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "status": "rejected",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_4d11aa",
+        "replay_event_id": "4.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.6
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.06
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 25.48
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.08
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.6,
+        "triage": 0.06,
+        "deliverable": 25.48,
+        "execute": 0.08
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 4,
+      "case_title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_4d11bb",
+        "kind": "ci_failure",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 187,
+        "commit_sha": "c1e3a5b7d9f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8",
+        "author": "DongJinNam",
+        "title": "feat: CLI 스킬 표 출력 정리",
+        "body": "ruff 실패: E501",
+        "labels": [
+          "tooling"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/187/checks",
+        "received_at": "2026-12-10T15:02:11Z",
+        "ci_run_id": "ci_7745222",
+        "check_name": "lint (ruff)",
+        "comment_path": null,
+        "comment_line": null,
+        "raw": {}
+      },
+      "stage_reached": "pre_gate",
+      "final_decision": "SILENT",
+      "reason_code": "rejected_pattern",
+      "reason": "같은 유형을 이전에 거절해 재제안하지 않습니다.",
+      "gate": {
+        "silent": true,
+        "reason_code": "rejected_pattern",
+        "reason": "같은 유형을 이전에 거절해 재제안하지 않습니다.",
+        "matched_rules": [
+          {
+            "rule": "rejected_pattern",
+            "detail": "'사소한 스타일 수정은 코멘트 달지 마' (ci_failure:ruff)",
+            "primary": true
+          }
+        ],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": null,
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745222"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [],
+      "state_trail": [
+        {
+          "stage": "pre_gate",
+          "decision": "SILENT",
+          "reason_code": "rejected_pattern"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_04/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "REJECTED",
+            "stage": "execute",
+            "reason_code": "rejected_by_user",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11bb",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "c1e3a5b7d9f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "rejected_pattern",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [
+          {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "pattern_signature": "ci_failure:ruff",
+            "pattern_hash": "37fd5bdab445eeec",
+            "user_feedback": "사소한 스타일 수정은 코멘트 달지 마",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "status": "rejected",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_4d11bb",
+        "replay_event_id": "4.2",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.26
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.26
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 5,
+      "case_title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_5a0011",
+        "kind": "review_comment",
+        "repo": "NomaDamas/k-skill",
+        "pr_number": 57,
+        "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+        "author": "noma-damas",
+        "title": "feat: 배치 러너 추가",
+        "body": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+        "labels": [
+          "core"
+        ],
+        "url": "https://github.com/NomaDamas/k-skill/pull/57#discussion_r2017001",
+        "received_at": "2026-12-10T22:32:00Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "k_skill/core/runner.py",
+        "comment_line": 19,
+        "raw": {}
+      },
+      "stage_reached": "triage",
+      "final_decision": "SILENT",
+      "reason_code": "below_priority_threshold",
+      "reason": "개입 점수 0.42 < 임계치 0.55 (우선순위 레포 아님, 심각도 0.7)",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": false,
+        "score": 0.42,
+        "severity": 0.7,
+        "repo_weight": 0.6,
+        "priority_repo": false,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(NomaDamas/k-skill, 57)",
+          "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+          "read_action_history(NomaDamas/k-skill#57)"
+        ],
+        "reason_code": "below_priority_threshold",
+        "reason": "개입 점수 0.42 < 임계치 0.55 (우선순위 레포 아님, 심각도 0.7)"
+      },
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(NomaDamas/k-skill, 57)",
+        "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+        "read_action_history(NomaDamas/k-skill#57)"
+      ],
+      "state_trail": [
+        {
+          "stage": "triage",
+          "decision": "SILENT",
+          "reason_code": "below_priority_threshold"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_05/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_5a0011",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+            "decision": "SILENT",
+            "stage": "triage",
+            "reason_code": "below_priority_threshold",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_5a0011",
+        "replay_event_id": "5.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.49
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.04
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.49,
+        "triage": 0.04
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 5,
+      "case_title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+      "engine": "langgraph",
+      "profile_name": "friendly_ko",
+      "event": {
+        "event_id": "evt_gh_5b0022",
+        "kind": "review_comment",
+        "repo": "NomaDamas/k-skill",
+        "pr_number": 57,
+        "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+        "author": "noma-damas",
+        "title": "feat: 배치 러너 추가",
+        "body": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+        "labels": [
+          "core"
+        ],
+        "url": "https://github.com/NomaDamas/k-skill/pull/57#discussion_r2017001",
+        "received_at": "2026-12-10T23:40:00Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "k_skill/core/runner.py",
+        "comment_line": 19,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "APPROVED",
+      "reason_code": "approved_by_user",
+      "reason": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다. `run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은…",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(NomaDamas/k-skill, 57)",
+          "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+          "read_action_history(NomaDamas/k-skill#57)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_5b0022",
+        "event_id": "evt_gh_5b0022",
+        "pr_key": "NomaDamas/k-skill#57",
+        "kind": "comment",
+        "summary": "NomaDamas/k-skill#57 리뷰 코멘트 회신 초안 (comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "k_skill/core/runner.py",
+            "line": 17,
+            "code": "def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:",
+            "why": "리뷰에서 지적된 `run_skill` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "review_thread",
+            "file": "k_skill/core/runner.py",
+            "line": 19,
+            "code": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+            "why": "noma-damas의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": null,
+        "patch_files": [],
+        "comment_draft": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+        "tone": "friendly_korean",
+        "language": "ko",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": [
+          "자동 패치 규칙이 이 코드 형태에 맞지 않아 회신 초안만 준비했습니다."
+        ]
+      },
+      "approval": {
+        "decision": "APPROVED",
+        "edited_comment": null,
+        "edited_patch": null,
+        "feedback": null,
+        "decided_at": "2026-12-10T23:41:30Z"
+      },
+      "action": {
+        "action_type": "post_pr_comment",
+        "target": "NomaDamas/k-skill#57",
+        "status": "simulated",
+        "mode": "dry_run",
+        "body": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:02+00:00"
+      },
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['k_skill/core/runner.py'] truncated=False",
+          "duration_ms": 0.08,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "NomaDamas/k-skill#57",
+            "limit": 10
+          },
+          "summary": "decisions=1 rejected_patterns=0",
+          "duration_ms": 0.35,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(NomaDamas/k-skill, 57)",
+        "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+        "read_action_history(NomaDamas/k-skill#57)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "APPROVED",
+          "reason_code": "approved_by_user",
+          "action": "post_pr_comment"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_05/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_5a0011",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+            "decision": "SILENT",
+            "stage": "triage",
+            "reason_code": "below_priority_threshold",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "decision": "APPROVED",
+            "stage": "execute",
+            "reason_code": "approved_by_user",
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "status": "approved",
+            "created_at": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "posted_actions": [
+          {
+            "id": 1,
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "action_type": "post_pr_comment",
+            "target": "NomaDamas/k-skill#57",
+            "mode": "dry_run",
+            "status": "simulated",
+            "body": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+            "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+            "executed_at": "2026-12-11T03:05:02+00:00"
+          }
+        ]
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_5b0022",
+        "replay_event_id": "5.2",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.17
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.05
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 20.04
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.05
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.17,
+        "triage": 0.05,
+        "deliverable": 20.04,
+        "execute": 0.05
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 6,
+      "case_title": "추가 사례 — EDIT 승인 (사용자 수정본으로 실행)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_6e0101",
+        "kind": "review_comment",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 180,
+        "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+        "author": "sujin-park",
+        "title": "perf: registry 로딩 정리",
+        "body": "`load_registry`가 호출될 때마다 `skills.json`을 다시 읽습니다. CLI에서 스킬 표를 그린 뒤 `select_skill`을 위해 한 번 더 부르니 파싱이 두 번 일어납니다. `lru_cache`로 감싸서 한 번만 읽도록 해 주실 수 있나요?",
+        "labels": [
+          "tooling",
+          "perf"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/180#discussion_r1890007",
+        "received_at": "2026-12-09T11:06:12Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "src/dev_skills/registry.py",
+        "comment_line": 13,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "EDITED",
+      "reason_code": "edited_by_user",
+      "reason": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(DongJinNam/dev-team-skills, 180)",
+          "read_pr_diff(DongJinNam/dev-team-skills, 180, file_filter=...)",
+          "read_action_history(DongJinNam/dev-team-skills#180)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_6e0101",
+        "event_id": "evt_gh_6e0101",
+        "pr_key": "DongJinNam/dev-team-skills#180",
+        "kind": "patch+comment",
+        "summary": "DongJinNam/dev-team-skills#180 리뷰 코멘트 대응 — `load_registry` 수정안 1건 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "src/dev_skills/registry.py",
+            "line": 12,
+            "code": "def load_registry(path: Path | None = None) -> dict[str, Any]:",
+            "why": "리뷰에서 지적된 `load_registry` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "src/dev_skills/registry.py",
+            "line": 12,
+            "rule": "lru_cache_registry",
+            "why": "`lru_cache(maxsize=1)`로 파싱 결과를 캐시합니다"
+          },
+          {
+            "kind": "review_thread",
+            "file": "src/dev_skills/registry.py",
+            "line": 13,
+            "code": "`load_registry`가 호출될 때마다 `skills.json`을 다시 읽습니다. CLI에서 스킬 표를 그린 뒤 `select_skill`을 위해 한 번 더 부르니 파싱이 두 번 일어납니다. `lru_cache`로 감싸서 한 번만 읽도록 해 주실 수 있나요?",
+            "why": "sujin-park의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": "--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n",
+        "patch_files": [
+          "src/dev_skills/registry.py"
+        ],
+        "comment_draft": "Thanks for the review. You're right — `load_registry` re-reads and re-parses `skills.json` on every call.\n\nPatch in `src/dev_skills/registry.py` for `load_registry`:\n- caches the parsed registry with `lru_cache(maxsize=1)`\n\nLeft as a review suggestion anchored at `src/dev_skills/registry.py:12` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": {
+        "decision": "EDITED",
+        "edited_comment": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.",
+        "edited_patch": null,
+        "feedback": null,
+        "decided_at": "2026-12-09T11:08:02Z"
+      },
+      "action": {
+        "action_type": "post_pr_comment",
+        "target": "DongJinNam/dev-team-skills#180",
+        "status": "simulated",
+        "mode": "dry_run",
+        "body": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.\n\n```diff\n--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n```",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:02+00:00"
+      },
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 180,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['src/dev_skills/registry.py'] truncated=False",
+          "duration_ms": 0.08,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.26,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(DongJinNam/dev-team-skills, 180)",
+        "read_pr_diff(DongJinNam/dev-team-skills, 180, file_filter=...)",
+        "read_action_history(DongJinNam/dev-team-skills#180)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "EDITED",
+          "reason_code": "edited_by_user",
+          "action": "post_pr_comment"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_06/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "decision": "EDITED",
+            "stage": "execute",
+            "reason_code": "edited_by_user",
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "event_id": "evt_gh_6e0101",
+            "pr_key": "DongJinNam/dev-team-skills#180",
+            "commit_sha": "e4a6c8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2",
+            "status": "edited",
+            "created_at": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "posted_actions": [
+          {
+            "id": 1,
+            "deliverable_id": "dlv_evt_gh_6e0101",
+            "action_type": "post_pr_comment",
+            "target": "DongJinNam/dev-team-skills#180",
+            "mode": "dry_run",
+            "status": "simulated",
+            "body": "리뷰 감사합니다. `load_registry`는 `lru_cache(maxsize=1)`로 감싸서 한 번만 파싱하도록 바꾸고, 캐시 무효화가 필요한 CLI 테스트에는 `load_registry.cache_clear()`를 넣었습니다. 다음 릴리스에 포함하겠습니다.\n\n```diff\n--- a/src/dev_skills/registry.py\n+++ b/src/dev_skills/registry.py\n@@ -3,12 +3,14 @@\n from __future__ import annotations\n \n import json\n+from functools import lru_cache\n from pathlib import Path\n from typing import Any\n \n REGISTRY_PATH = Path(__file__).resolve().parents[2] / \"skills.json\"\n \n \n+@lru_cache(maxsize=1)\n def load_registry(path: Path | None = None) -> dict[str, Any]:\n     target = path or REGISTRY_PATH\n     with target.open(\"r\", encoding=\"utf-8\") as handle:\n```",
+            "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+            "executed_at": "2026-12-11T03:05:02+00:00"
+          }
+        ]
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_6e0101",
+        "replay_event_id": "6.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.39
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.04
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 21.36
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.06
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.39,
+        "triage": 0.04,
+        "deliverable": 21.36,
+        "execute": 0.06
+      },
+      "notes": []
+    }
+  ]
+}

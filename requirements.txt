@@ -1,0 +1,8 @@
+# Runtime dependencies (the replay path also runs without langgraph, using the
+# dependency-free DirectEngine; see README "engine").
+PyYAML>=6.0
+langgraph>=0.2
+langchain-core>=0.3
+
+# Optional: LangSmith tracing (only needed when LANGSMITH_API_KEY is set)
+# langsmith>=0.1

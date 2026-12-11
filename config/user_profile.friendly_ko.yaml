@@ -1,0 +1,37 @@
+# Case 5 (personalisation) variant of config/user_profile.yaml.
+# Two changes only, exactly as ARCHITECTURE_DESIGN.md §5 Case 5 describes:
+#   1. draft_tone: concise_technical_en -> friendly_korean
+#   2. a previously ignored repo was promoted into priority_repos
+#
+# Same event, different behaviour: Case 5a stays SILENT under the default profile,
+# Case 5b produces a Korean reply draft under this one.
+
+user_id: "dongjin_backend"
+
+preferences:
+  priority_repos:
+    - "DongJinNam/dev-team-skills"
+    - "anthropics/claude-agent-sdk-python"
+    - "NomaDamas/k-skill"          # <- promoted (was outside priority_repos)
+
+  ignore_authors:
+    - "dependabot[bot]"
+    - "github-actions[bot]"
+
+  silent_on_ci_flaky_keywords:
+    - "ETIMEDOUT"
+    - "rate limit exceeded"
+
+  draft_tone: "friendly_korean"     # <- changed from concise_technical_en
+
+  require_approval_for:
+    - "post_pr_comment"
+    - "rerun_workflow"
+
+  ignore_labels:
+    - "dependencies"
+    - "chore"
+
+  silence_threshold: 0.55
+  repo_weight_priority: 1.0
+  repo_weight_default: 0.6

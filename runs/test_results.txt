@@ -1,0 +1,45 @@
+test_approval_persists_across_a_restart (test_guardian.ApprovalTests.test_approval_persists_across_a_restart) ... ok
+test_edit_keeps_the_user_wording (test_guardian.ApprovalTests.test_edit_keeps_the_user_wording) ... ok
+test_rejection_is_persisted_and_reused (test_guardian.ApprovalTests.test_rejection_is_persisted_and_reused) ... ok
+test_unknown_decision_leaves_it_pending (test_guardian.ApprovalTests.test_unknown_decision_leaves_it_pending) ... ok
+test_every_scenario_has_expectation (test_guardian.FixtureTests.test_every_scenario_has_expectation) ... ok
+test_profiles_exist (test_guardian.FixtureTests.test_profiles_exist) ... ok
+test_required_cases_present (test_guardian.FixtureTests.test_required_cases_present) ... ok
+test_engine_is_a_compiled_langgraph (test_guardian.LangGraphEngineTests.test_engine_is_a_compiled_langgraph) ... ok
+test_interrupt_pauses_before_any_action (test_guardian.LangGraphEngineTests.test_interrupt_pauses_before_any_action) ... ok
+test_resume_with_command_executes (test_guardian.LangGraphEngineTests.test_resume_with_command_executes) ... ok
+test_silent_path_never_interrupts (test_guardian.LangGraphEngineTests.test_silent_path_never_interrupts) ... ok
+test_thread_ids_do_not_collide (test_guardian.LangGraphEngineTests.test_thread_ids_do_not_collide) ... ok
+test_evidence_carries_file_and_line (test_guardian.PatchQualityTests.test_evidence_carries_file_and_line) ... ok
+test_no_patch_outside_the_pr (test_guardian.PatchQualityTests.test_no_patch_outside_the_pr) ... ok
+test_patches_apply_and_compile (test_guardian.PatchQualityTests.test_patches_apply_and_compile) ... ok
+test_summary_line_is_short (test_guardian.PatchQualityTests.test_summary_line_is_short) ... ok
+test_invalid_tone_is_rejected (test_guardian.PersonalisationTests.test_invalid_tone_is_rejected) ... ok
+test_priority_repo_promotion_flips_the_decision (test_guardian.PersonalisationTests.test_priority_repo_promotion_flips_the_decision) ... ok
+test_threshold_change_flips_the_decision (test_guardian.PersonalisationTests.test_threshold_change_flips_the_decision) ... ok
+test_tone_change_only_changes_the_language (test_guardian.PersonalisationTests.test_tone_change_only_changes_the_language) ... ok
+test_bot_pr_with_flaky_ci (test_guardian.PreGateTests.test_bot_pr_with_flaky_ci) ... ok
+test_clean_review_passes_the_gate (test_guardian.PreGateTests.test_clean_review_passes_the_gate) ... ok
+test_duplicate_event_id (test_guardian.PreGateTests.test_duplicate_event_id) ... ok
+test_rejection_blocks_the_same_pattern (test_guardian.PreGateTests.test_rejection_blocks_the_same_pattern) ... ok
+test_rejection_does_not_leak_to_another_pr (test_guardian.PreGateTests.test_rejection_does_not_leak_to_another_pr) ... ok
+test_all_fixture_expectations (test_guardian.ReplayTests.test_all_fixture_expectations) ... ok
+test_case1_patch_content_and_action (test_guardian.ReplayTests.test_case1_patch_content_and_action) ... ok
+test_case2_records_every_reason (test_guardian.ReplayTests.test_case2_records_every_reason) ... ok
+test_case3_both_duplicate_flavours (test_guardian.ReplayTests.test_case3_both_duplicate_flavours) ... ok
+test_case4_rejection_is_learned (test_guardian.ReplayTests.test_case4_rejection_is_learned) ... ok
+test_case5_personalisation_pair (test_guardian.ReplayTests.test_case5_personalisation_pair) ... ok
+test_case6_edit_uses_the_user_text (test_guardian.ReplayTests.test_case6_edit_uses_the_user_text) ... ok
+test_exported_files (test_guardian.ReplayTests.test_exported_files) ... ok
+test_no_external_effect (test_guardian.ReplayTests.test_no_external_effect) ... ok
+test_silent_cases_never_reach_the_deliverable_stage (test_guardian.ReplayTests.test_silent_cases_never_reach_the_deliverable_stage) ... ok
+test_totals (test_guardian.ReplayTests.test_totals) ... ok
+test_live_actions_are_disabled (test_guardian.SafetyTests.test_live_actions_are_disabled) ... ok
+test_replay_writes_nothing_outside_the_out_dir (test_guardian.SafetyTests.test_replay_writes_nothing_outside_the_out_dir) ... ok
+test_tools_are_read_only (test_guardian.SafetyTests.test_tools_are_read_only)
+The tool class must not expose any write method. ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.391s
+
+OK

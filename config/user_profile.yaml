@@ -1,0 +1,38 @@
+# Silent-First PR & CI Guardian — personalisation profile
+# Schemas: ARCHITECTURE_DESIGN.md §4.1.
+# Keys marked "(ext)" are documented extensions (see README "Profile extensions");
+# the §4.1 keys are kept exactly as specified so the design document stays the source of truth.
+
+user_id: "dongjin_backend"
+
+preferences:
+  priority_repos:
+    - "DongJinNam/dev-team-skills"
+    - "anthropics/claude-agent-sdk-python"
+
+  ignore_authors:
+    - "dependabot[bot]"
+    - "github-actions[bot]"
+
+  silent_on_ci_flaky_keywords:
+    - "ETIMEDOUT"
+    - "rate limit exceeded"
+
+  draft_tone: "concise_technical_en"   # 변경 시 한국어/정중체 등으로 즉시 전환
+
+  require_approval_for:
+    - "post_pr_comment"
+    - "rerun_workflow"
+
+  # (ext) labels that never warrant an interruption, even on a priority repo.
+  ignore_labels:
+    - "dependencies"
+    - "chore"
+
+  # (ext) intervention score threshold: score = severity × repo weight.
+  # Below this the agent stays SILENT instead of asking for approval (§2 정확성).
+  silence_threshold: 0.55
+
+  # (ext) repo weights used by the score above.
+  repo_weight_priority: 1.0
+  repo_weight_default: 0.6

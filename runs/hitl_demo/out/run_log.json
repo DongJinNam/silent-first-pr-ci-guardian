@@ -1,0 +1,258 @@
+{
+  "run_id": "run_20261211T030503Z",
+  "generated_at": "2026-12-11T03:05:03+00:00",
+  "engine_requested": "auto",
+  "engine_used": "langgraph",
+  "langgraph_available": true,
+  "fixtures": "fixtures/events.json",
+  "langsmith": {
+    "enabled": false,
+    "project": null,
+    "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+  },
+  "cases": [
+    {
+      "case_id": 1,
+      "title": "정상 개입 + 승인 실행 (리뷰 코멘트 → 패치·회신 초안 → APPROVE)",
+      "design_ref": "ARCHITECTURE_DESIGN.md §5 Case 1",
+      "engine": "langgraph",
+      "state_db": "runs/hitl_demo/state/case_01/guardian_state.sqlite"
+    }
+  ],
+  "totals": {
+    "DRAFT_READY": 1
+  },
+  "records": [
+    {
+      "run_id": "run_20261211T030503Z",
+      "case_id": 1,
+      "case_title": "정상 개입 + 승인 실행 (리뷰 코멘트 → 패치·회신 초안 → APPROVE)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_9f31c0",
+        "kind": "review_comment",
+        "repo": "anthropics/claude-agent-sdk-python",
+        "pr_number": 1529,
+        "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+        "author": "akirillov",
+        "title": "refactor(types): simplify MessageContent coercion",
+        "body": "`_coerce_text` short-circuits on `if not value` **before** the isinstance check, so a falsy non-string (`0`, `False`) returns `None` instead of `\"0\"`. `\"   \"` now also comes back unstripped. Can you reorder the check and add a regression test?",
+        "labels": [
+          "sdk",
+          "needs-review"
+        ],
+        "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1529#discussion_r1900442",
+        "received_at": "2026-12-11T02:04:15Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "src/claude_agent_sdk/_types.py",
+        "comment_line": 9,
+        "raw": {}
+      },
+      "stage_reached": "deliverable",
+      "final_decision": "DRAFT_READY",
+      "reason_code": "deliverable_ready",
+      "reason": "anthropics/claude-agent-sdk-python#1529 리뷰 코멘트 대응 — `_coerce_text` 수정안 2건 + 회신 초안 (patch+comment)",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(anthropics/claude-agent-sdk-python, 1529)",
+          "read_pr_diff(anthropics/claude-agent-sdk-python, 1529, file_filter=...)",
+          "read_action_history(anthropics/claude-agent-sdk-python#1529)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_9f31c0",
+        "event_id": "evt_gh_9f31c0",
+        "pr_key": "anthropics/claude-agent-sdk-python#1529",
+        "kind": "patch+comment",
+        "summary": "anthropics/claude-agent-sdk-python#1529 리뷰 코멘트 대응 — `_coerce_text` 수정안 2건 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 13,
+            "code": "def _coerce_text(value: Any) -> str | None:",
+            "why": "리뷰에서 지적된 `_coerce_text` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 13,
+            "rule": "coerce_text_ordering",
+            "why": "`None`을 먼저 확인해 `0`·`False` 같은 falsy 값도 문자열로 유지합니다"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "tests/test_types.py",
+            "line": null,
+            "rule": "coerce_text_regression_tests",
+            "why": "`0`·`False`·공백 문자열·`bytes` 디코딩 회귀 테스트를 추가합니다"
+          },
+          {
+            "kind": "review_thread",
+            "file": "src/claude_agent_sdk/_types.py",
+            "line": 9,
+            "code": "`_coerce_text` short-circuits on `if not value` **before** the isinstance check, so a falsy non-string (`0`, `False`) returns `None` instead of `\"0\"`. `\"   \"` now also comes back unstripped. Can you reorder the check and add a regression test?",
+            "why": "akirillov의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": "--- a/src/claude_agent_sdk/_types.py\n+++ b/src/claude_agent_sdk/_types.py\n@@ -12,10 +12,15 @@\n \n def _coerce_text(value: Any) -> str | None:\n     \"\"\"Return the textual form of ``value`` or ``None`` when it is absent.\"\"\"\n-    if not value:\n+    if value is None:\n         return None\n-    if isinstance(value, str) and value.strip():\n-        return value\n+    if isinstance(value, bytes):\n+        try:\n+            return value.decode(\"utf-8\").strip() or None\n+        except UnicodeDecodeError as exc:\n+            raise MessageContentError(\"content bytes are not valid UTF-8\") from exc\n+    if isinstance(value, str):\n+        return value.strip() or None\n     return str(value)\n \n \n\n--- a/tests/test_types.py\n+++ b/tests/test_types.py\n@@ -25,3 +25,21 @@\n \n def test_coerce_text_keeps_plain_strings():\n     assert _coerce_text(\"hello\") == \"hello\"\n+\n+\n+def test_coerce_text_keeps_falsy_non_strings():\n+    assert _coerce_text(0) == \"0\"\n+    assert _coerce_text(False) == \"False\"\n+\n+\n+def test_coerce_text_strips_whitespace_only_strings():\n+    assert _coerce_text(\"   \") is None\n+\n+\n+def test_coerce_text_decodes_utf8_bytes():\n+    assert _coerce_text(\"요청\".encode(\"utf-8\")) == \"요청\"\n+\n+\n+def test_coerce_text_rejects_invalid_utf8():\n+    with pytest.raises(MessageContentError):\n+        _coerce_text(b\"\\xff\")\n",
+        "patch_files": [
+          "src/claude_agent_sdk/_types.py",
+          "tests/test_types.py"
+        ],
+        "comment_draft": "Thanks for the review. You're right — `if not value` ran before the type check, so falsy non-strings (`0`, `False`) came back as `None` and whitespace-only strings were returned unstripped.\n\nPatch in `src/claude_agent_sdk/_types.py` for `_coerce_text`:\n- `None` is checked first, so falsy non-strings (`0`, `False`) keep their textual form\n\nTests added:\n- regression tests for `0`, `False`, whitespace-only input and `bytes` decoding\n\nLeft as a review suggestion anchored at `src/claude_agent_sdk/_types.py:13` so you can apply it in place; happy to push it as a commit instead if you'd rather see CI run on it.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.9,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529
+          },
+          "summary": "state=open merged=False author=hleung-n files=2",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529
+          },
+          "summary": "state=open merged=False author=hleung-n files=2",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "anthropics/claude-agent-sdk-python",
+            "pr_number": 1529,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['src/claude_agent_sdk/_types.py', 'tests/test_types.py'] truncated=False",
+          "duration_ms": 0.25,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.4,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(anthropics/claude-agent-sdk-python, 1529)",
+        "read_pr_diff(anthropics/claude-agent-sdk-python, 1529, file_filter=...)",
+        "read_action_history(anthropics/claude-agent-sdk-python#1529)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/hitl_demo/state/case_01/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "timestamp": "2026-12-11T03:05:03+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_9f31c0",
+            "event_id": "evt_gh_9f31c0",
+            "pr_key": "anthropics/claude-agent-sdk-python#1529",
+            "commit_sha": "7c9d2e4f6a8b0c1d3e5f7a9b1c2d4e6f8a0b1c3d",
+            "status": "pending",
+            "created_at": "2026-12-11T03:05:03+00:00"
+          }
+        ],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_9f31c0",
+        "replay_event_id": "1.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.44
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.1
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 21.72
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.44,
+        "triage": 0.1,
+        "deliverable": 21.72
+      },
+      "notes": [
+        "approval_request: dlv_evt_gh_9f31c0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "case_id": 5,
+  "title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+  "engine": "langgraph",
+  "records": [
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 5,
+      "case_title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_5a0011",
+        "kind": "review_comment",
+        "repo": "NomaDamas/k-skill",
+        "pr_number": 57,
+        "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+        "author": "noma-damas",
+        "title": "feat: 배치 러너 추가",
+        "body": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+        "labels": [
+          "core"
+        ],
+        "url": "https://github.com/NomaDamas/k-skill/pull/57#discussion_r2017001",
+        "received_at": "2026-12-10T22:32:00Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "k_skill/core/runner.py",
+        "comment_line": 19,
+        "raw": {}
+      },
+      "stage_reached": "triage",
+      "final_decision": "SILENT",
+      "reason_code": "below_priority_threshold",
+      "reason": "개입 점수 0.42 < 임계치 0.55 (우선순위 레포 아님, 심각도 0.7)",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": false,
+        "score": 0.42,
+        "severity": 0.7,
+        "repo_weight": 0.6,
+        "priority_repo": false,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(NomaDamas/k-skill, 57)",
+          "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+          "read_action_history(NomaDamas/k-skill#57)"
+        ],
+        "reason_code": "below_priority_threshold",
+        "reason": "개입 점수 0.42 < 임계치 0.55 (우선순위 레포 아님, 심각도 0.7)"
+      },
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(NomaDamas/k-skill, 57)",
+        "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+        "read_action_history(NomaDamas/k-skill#57)"
+      ],
+      "state_trail": [
+        {
+          "stage": "triage",
+          "decision": "SILENT",
+          "reason_code": "below_priority_threshold"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_05/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_5a0011",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+            "decision": "SILENT",
+            "stage": "triage",
+            "reason_code": "below_priority_threshold",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_5a0011",
+        "replay_event_id": "5.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.49
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.04
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.49,
+        "triage": 0.04
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 5,
+      "case_title": "개인화 설정 변경 반응 (동일 유형 리뷰 이벤트: 침묵 → 한국어 초안)",
+      "engine": "langgraph",
+      "profile_name": "friendly_ko",
+      "event": {
+        "event_id": "evt_gh_5b0022",
+        "kind": "review_comment",
+        "repo": "NomaDamas/k-skill",
+        "pr_number": 57,
+        "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+        "author": "noma-damas",
+        "title": "feat: 배치 러너 추가",
+        "body": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+        "labels": [
+          "core"
+        ],
+        "url": "https://github.com/NomaDamas/k-skill/pull/57#discussion_r2017001",
+        "received_at": "2026-12-10T23:40:00Z",
+        "ci_run_id": null,
+        "check_name": null,
+        "comment_path": "k_skill/core/runner.py",
+        "comment_line": 19,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "APPROVED",
+      "reason_code": "approved_by_user",
+      "reason": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다. `run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은…",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.7,
+        "severity": 0.7,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "review_comment",
+        "plan": [
+          "get_pr_metadata(NomaDamas/k-skill, 57)",
+          "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+          "read_action_history(NomaDamas/k-skill#57)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_5b0022",
+        "event_id": "evt_gh_5b0022",
+        "pr_key": "NomaDamas/k-skill#57",
+        "kind": "comment",
+        "summary": "NomaDamas/k-skill#57 리뷰 코멘트 회신 초안 (comment)",
+        "evidence": [
+          {
+            "kind": "code",
+            "file": "k_skill/core/runner.py",
+            "line": 17,
+            "code": "def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:",
+            "why": "리뷰에서 지적된 `run_skill` 정의 위치 (PR head 기준)"
+          },
+          {
+            "kind": "review_thread",
+            "file": "k_skill/core/runner.py",
+            "line": 19,
+            "code": "`run_skill`에서 `skill.execute` 예외가 그대로 올라와서, 배치 중 한 건이 실패하면 `run_batch` 전체가 멈춥니다. `failed`에 담고 다음 스킬로 넘어갈 수 있게 해 주실 수 있을까요?",
+            "why": "noma-damas의 리뷰 코멘트 원문"
+          }
+        ],
+        "patch": null,
+        "patch_files": [],
+        "comment_draft": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+        "tone": "friendly_korean",
+        "language": "ko",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": [
+          "자동 패치 규칙이 이 코드 형태에 맞지 않아 회신 초안만 준비했습니다."
+        ]
+      },
+      "approval": {
+        "decision": "APPROVED",
+        "edited_comment": null,
+        "edited_patch": null,
+        "feedback": null,
+        "decided_at": "2026-12-10T23:41:30Z"
+      },
+      "action": {
+        "action_type": "post_pr_comment",
+        "target": "NomaDamas/k-skill#57",
+        "status": "simulated",
+        "mode": "dry_run",
+        "body": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+        "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+        "executed_at": "2026-12-11T03:05:02+00:00"
+      },
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57
+          },
+          "summary": "state=open merged=False author=noma-damas files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "NomaDamas/k-skill",
+            "pr_number": 57,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['k_skill/core/runner.py'] truncated=False",
+          "duration_ms": 0.08,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "NomaDamas/k-skill#57",
+            "limit": 10
+          },
+          "summary": "decisions=1 rejected_patterns=0",
+          "duration_ms": 0.35,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(NomaDamas/k-skill, 57)",
+        "read_pr_diff(NomaDamas/k-skill, 57, file_filter=...)",
+        "read_action_history(NomaDamas/k-skill#57)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "APPROVED",
+          "reason_code": "approved_by_user",
+          "action": "post_pr_comment"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_05/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_5a0011",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f",
+            "decision": "SILENT",
+            "stage": "triage",
+            "reason_code": "below_priority_threshold",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          },
+          {
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "decision": "APPROVED",
+            "stage": "execute",
+            "reason_code": "approved_by_user",
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "timestamp": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "rejected_patterns": [],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "event_id": "evt_gh_5b0022",
+            "pr_key": "NomaDamas/k-skill#57",
+            "commit_sha": "8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d",
+            "status": "approved",
+            "created_at": "2026-12-11T03:05:02+00:00"
+          }
+        ],
+        "posted_actions": [
+          {
+            "id": 1,
+            "deliverable_id": "dlv_evt_gh_5b0022",
+            "action_type": "post_pr_comment",
+            "target": "NomaDamas/k-skill#57",
+            "mode": "dry_run",
+            "status": "simulated",
+            "body": "리뷰 남겨 주셔서 감사합니다. 이 건은 코드 수정보다 범위를 먼저 정하는 게 좋아 보여, 아래처럼 진행하려고 합니다.\n\n`run_skill`은 단일 스킬 실행 경계로 두고, `run_batch`에서 건별 예외를 잡아 `failed`에 담도록 바꾸겠습니다. 한 건이 실패해도 나머지 스킬은 계속 실행되고, 호출부는 예외 대신 스킬별 결과를 받게 됩니다.\n\n현재 코드는 `def run_skill(skill: Skill, payload: dict[str, Any]) -> dict[str, Any]:` (`k_skill/core/runner.py:17`)입니다. 이번 PR에 포함할지, 후속 PR로 뺄지 알려 주시면 그대로 따르겠습니다.",
+            "detail": "승인 후 실행 시뮬레이션 — 실제 GitHub 호출은 하지 않음 (replay mode)",
+            "executed_at": "2026-12-11T03:05:02+00:00"
+          }
+        ]
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_5b0022",
+        "replay_event_id": "5.2",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.17
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.05
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 20.04
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.05
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.17,
+        "triage": 0.05,
+        "deliverable": 20.04,
+        "execute": 0.05
+      },
+      "notes": []
+    }
+  ]
+}

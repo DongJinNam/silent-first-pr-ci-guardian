@@ -1,0 +1,449 @@
+{
+  "case_id": 4,
+  "title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+  "engine": "langgraph",
+  "records": [
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 4,
+      "case_title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_4d11aa",
+        "kind": "ci_failure",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 187,
+        "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+        "author": "DongJinNam",
+        "title": "feat: CLI 스킬 표 출력 정리",
+        "body": "ruff 실패: I001, E501",
+        "labels": [
+          "tooling"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/187/checks",
+        "received_at": "2026-12-10T14:23:05Z",
+        "ci_run_id": "ci_7745120",
+        "check_name": "lint (ruff)",
+        "comment_path": null,
+        "comment_line": null,
+        "raw": {}
+      },
+      "stage_reached": "execute",
+      "final_decision": "REJECTED",
+      "reason_code": "rejected_by_user",
+      "reason": "사소한 스타일 수정은 코멘트 달지 마",
+      "gate": {
+        "silent": false,
+        "reason_code": null,
+        "reason": "",
+        "matched_rules": [],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": {
+        "actionable": true,
+        "score": 0.65,
+        "severity": 0.65,
+        "repo_weight": 1.0,
+        "priority_repo": true,
+        "signal": "ci_failure_style:ruff",
+        "plan": [
+          "get_pr_metadata(DongJinNam/dev-team-skills, 187)",
+          "read_pr_diff(DongJinNam/dev-team-skills, 187, file_filter=...)",
+          "read_ci_failure_log(DongJinNam/dev-team-skills, ci_7745120)",
+          "read_action_history(DongJinNam/dev-team-skills#187)"
+        ],
+        "reason_code": null,
+        "reason": ""
+      },
+      "deliverable": {
+        "deliverable_id": "dlv_evt_gh_4d11aa",
+        "event_id": "evt_gh_4d11aa",
+        "pr_key": "DongJinNam/dev-team-skills#187",
+        "kind": "patch+comment",
+        "summary": "DongJinNam/dev-team-skills#187 lint (ruff) 실패 — 스타일 2건 자동 수정안 + 회신 초안 (patch+comment)",
+        "evidence": [
+          {
+            "kind": "patch_rule",
+            "file": "scripts/dev-skills/cli.py",
+            "line": 14,
+            "rule": "e501_wrap_line",
+            "why": "14번 줄 과장(過長) 컴프리헨션을 줄바꿈합니다 (E501)"
+          },
+          {
+            "kind": "patch_rule",
+            "file": "scripts/dev-skills/cli.py",
+            "line": 5,
+            "rule": "i001_sort_imports",
+            "why": "5번 줄 import 블록을 isort 순서로 정렬합니다 (I001)"
+          },
+          {
+            "kind": "ci",
+            "run_id": "ci_7745120",
+            "code": "scripts/dev-skills/cli.py:5:1: I001 [*] Import block is un-sorted or un-formatted",
+            "why": "ci.yml / lint 실패 라인"
+          },
+          {
+            "kind": "ci",
+            "run_id": "ci_7745120",
+            "code": "scripts/dev-skills/cli.py:14:89: E501 Line too long (125 > 88)",
+            "why": "ci.yml / lint 실패 라인"
+          }
+        ],
+        "patch": "--- a/scripts/dev-skills/cli.py\n+++ b/scripts/dev-skills/cli.py\n@@ -4,14 +4,17 @@\n \n import json\n import os\n+import sys\n from pathlib import Path\n-import sys\n \n from dev_skills.registry import load_registry, select_skill\n \n \n def print_skill_table(registry, verbose=False):\n-    rows = [(name, meta[\"owner\"], meta[\"tags\"], meta[\"last_reviewed_at\"], meta[\"status\"]) for name, meta in registry.items()]\n+    rows = [\n+        (name, meta[\"owner\"], meta[\"tags\"], meta[\"last_reviewed_at\"], meta[\"status\"])\n+        for name, meta in registry.items()\n+    ]\n     for name, owner, tags, reviewed, status in rows:\n         if verbose:\n             print(f\"{name}\\t{owner}\\t{','.join(tags)}\\t{reviewed}\\t{status}\")\n",
+        "patch_files": [
+          "scripts/dev-skills/cli.py"
+        ],
+        "comment_draft": "`lint (ruff)` failed on `DongJinNam/dev-team-skills#187` with style findings only (no test impact):\n- scripts/dev-skills/cli.py:5:1: I001 [*] Import block is un-sorted or un-formatted\n- scripts/dev-skills/cli.py:14:89: E501 Line too long (125 > 88)\n\nThe attached fix applies the same changes `ruff --fix` would:\n- wraps the 125-character comprehension on line 14 (E501)\n- sorts the import block at line 5 into isort order (I001)\n\nAfter applying it the check should go green; I can push it as a commit if you prefer that over a review suggestion.",
+        "tone": "concise_technical_en",
+        "language": "en",
+        "confidence": 0.8,
+        "draft_model": "heuristic/v1",
+        "requires_approval": [
+          "post_pr_comment",
+          "rerun_workflow"
+        ],
+        "notes": []
+      },
+      "approval": {
+        "decision": "REJECTED",
+        "edited_comment": null,
+        "edited_patch": null,
+        "feedback": "사소한 스타일 수정은 코멘트 달지 마",
+        "decided_at": "2026-12-10T14:26:50Z"
+      },
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745120"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.02,
+          "ok": true
+        },
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_pr_diff",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187,
+            "file_filter": null,
+            "include_content": true
+          },
+          "summary": "files=['scripts/dev-skills/cli.py'] truncated=False",
+          "duration_ms": 0.14,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745120"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_action_history",
+          "args": {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "limit": 10
+          },
+          "summary": "decisions=0 rejected_patterns=0",
+          "duration_ms": 0.37,
+          "ok": true
+        }
+      ],
+      "plan": [
+        "get_pr_metadata(DongJinNam/dev-team-skills, 187)",
+        "read_pr_diff(DongJinNam/dev-team-skills, 187, file_filter=...)",
+        "read_ci_failure_log(DongJinNam/dev-team-skills, ci_7745120)",
+        "read_action_history(DongJinNam/dev-team-skills#187)"
+      ],
+      "state_trail": [
+        {
+          "stage": "deliverable",
+          "decision": "DRAFT_READY",
+          "reason_code": "deliverable_ready"
+        },
+        {
+          "stage": "execute",
+          "decision": "REJECTED",
+          "reason_code": "rejected_by_user"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_04/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "REJECTED",
+            "stage": "execute",
+            "reason_code": "rejected_by_user",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [
+          {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "pattern_signature": "ci_failure:ruff",
+            "pattern_hash": "37fd5bdab445eeec",
+            "user_feedback": "사소한 스타일 수정은 코멘트 달지 마",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "status": "rejected",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_4d11aa",
+        "replay_event_id": "4.1",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.6
+          },
+          {
+            "node": "triage",
+            "duration_ms": 0.06
+          },
+          {
+            "node": "deliverable",
+            "duration_ms": 25.48
+          },
+          {
+            "node": "execute",
+            "duration_ms": 0.08
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.6,
+        "triage": 0.06,
+        "deliverable": 25.48,
+        "execute": 0.08
+      },
+      "notes": []
+    },
+    {
+      "run_id": "run_20261211T030501Z",
+      "case_id": 4,
+      "case_title": "승인 거절 반영 및 학습 (ruff 스타일 → REJECT → 재발 시 침묵)",
+      "engine": "langgraph",
+      "profile_name": "default",
+      "event": {
+        "event_id": "evt_gh_4d11bb",
+        "kind": "ci_failure",
+        "repo": "DongJinNam/dev-team-skills",
+        "pr_number": 187,
+        "commit_sha": "c1e3a5b7d9f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8",
+        "author": "DongJinNam",
+        "title": "feat: CLI 스킬 표 출력 정리",
+        "body": "ruff 실패: E501",
+        "labels": [
+          "tooling"
+        ],
+        "url": "https://github.com/DongJinNam/dev-team-skills/pull/187/checks",
+        "received_at": "2026-12-10T15:02:11Z",
+        "ci_run_id": "ci_7745222",
+        "check_name": "lint (ruff)",
+        "comment_path": null,
+        "comment_line": null,
+        "raw": {}
+      },
+      "stage_reached": "pre_gate",
+      "final_decision": "SILENT",
+      "reason_code": "rejected_pattern",
+      "reason": "같은 유형을 이전에 거절해 재제안하지 않습니다.",
+      "gate": {
+        "silent": true,
+        "reason_code": "rejected_pattern",
+        "reason": "같은 유형을 이전에 거절해 재제안하지 않습니다.",
+        "matched_rules": [
+          {
+            "rule": "rejected_pattern",
+            "detail": "'사소한 스타일 수정은 코멘트 달지 마' (ci_failure:ruff)",
+            "primary": true
+          }
+        ],
+        "checks": [
+          "duplicate_event_id",
+          "duplicate_commit_sha",
+          "pr_already_closed",
+          "ignored_author",
+          "ignored_label",
+          "flaky_ci_keyword",
+          "rejected_pattern"
+        ]
+      },
+      "triage": null,
+      "deliverable": null,
+      "approval": null,
+      "action": null,
+      "tool_calls": [
+        {
+          "name": "get_pr_metadata",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "pr_number": 187
+          },
+          "summary": "state=open merged=False author=DongJinNam files=1",
+          "duration_ms": 0.01,
+          "ok": true
+        },
+        {
+          "name": "read_ci_failure_log",
+          "args": {
+            "repo": "DongJinNam/dev-team-skills",
+            "run_id": "ci_7745222"
+          },
+          "summary": "workflow=ci.yml job=lint conclusion=failure flaky_keywords=[]",
+          "duration_ms": 0.01,
+          "ok": true
+        }
+      ],
+      "plan": [],
+      "state_trail": [
+        {
+          "stage": "pre_gate",
+          "decision": "SILENT",
+          "reason_code": "rejected_pattern"
+        }
+      ],
+      "state_snapshot": {
+        "path": "runs/sample/state/case_04/guardian_state.sqlite",
+        "processed_events": [
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "DRAFT_READY",
+            "stage": "deliverable",
+            "reason_code": "deliverable_ready",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "decision": "REJECTED",
+            "stage": "execute",
+            "reason_code": "rejected_by_user",
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          },
+          {
+            "event_id": "evt_gh_4d11bb",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "c1e3a5b7d9f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8",
+            "decision": "SILENT",
+            "stage": "pre_gate",
+            "reason_code": "rejected_pattern",
+            "deliverable_id": null,
+            "timestamp": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "rejected_patterns": [
+          {
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "pattern_signature": "ci_failure:ruff",
+            "pattern_hash": "37fd5bdab445eeec",
+            "user_feedback": "사소한 스타일 수정은 코멘트 달지 마",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "pending_approvals": [
+          {
+            "deliverable_id": "dlv_evt_gh_4d11aa",
+            "event_id": "evt_gh_4d11aa",
+            "pr_key": "DongJinNam/dev-team-skills#187",
+            "commit_sha": "9f2c4e6a8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a",
+            "status": "rejected",
+            "created_at": "2026-12-11T03:05:01+00:00"
+          }
+        ],
+        "posted_actions": []
+      },
+      "trace": {
+        "engine": "langgraph",
+        "thread_id": "evt_gh_4d11bb",
+        "replay_event_id": "4.2",
+        "langsmith": {
+          "enabled": false,
+          "project": null,
+          "reason": "LANGSMITH_API_KEY / LANGCHAIN_API_KEY 미설정 — 이 실행은 로컬 span(local_spans)으로만 추적했습니다."
+        },
+        "local_spans": [
+          {
+            "node": "pre_gate",
+            "duration_ms": 0.26
+          }
+        ]
+      },
+      "durations_ms": {
+        "pre_gate": 0.26
+      },
+      "notes": []
+    }
+  ]
+}
